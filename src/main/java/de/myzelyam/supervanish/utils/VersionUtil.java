@@ -30,13 +30,7 @@ public class VersionUtil {
         return 0;
     }
 
-    public boolean isOneDotX(int majorRelease) {
-        return minecraftVersion.equals("1." + majorRelease) || minecraftVersion.startsWith("1." + majorRelease + ".");
-    }
-
-    public boolean isOneDotXOrHigher(int majorRelease) {
-        for (int i = majorRelease; i < 40; i++)
-            if (minecraftVersion.equals("1." + i) || minecraftVersion.startsWith("1." + i + ".")) return true;
-        return minecraftVersion.startsWith("2.");
+    public boolean isMinecraftAtLeast(String version) {
+        return compareVersions(minecraftVersion, version) >= 0;
     }
 }
