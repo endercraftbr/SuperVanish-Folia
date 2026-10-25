@@ -162,10 +162,6 @@ public class VanishIndication extends Feature {
                         : EnumWrappers.NativeGameMode.fromBukkit(change.getGameMode()),
                 WrappedChatComponent.fromText(change.getPlayerListName())));
         packet.getPlayerInfoDataLists().write(0, data);
-        try {
-            ProtocolLibrary.getProtocolManager().sendServerPacket(p, packet);
-        } catch (InvocationTargetException e) {
-            throw new RuntimeException(e);
-        }
+        ProtocolLibrary.getProtocolManager().sendServerPacket(p, packet);
     }
 }
